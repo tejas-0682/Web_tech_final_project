@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const controller = require("../controllers/propertyController");
+const { protect } = require("../middleware/authMiddleware");
+router.get("/", controller.list);
+router.get("/mine", protect, controller.mine);
+router.get("/:id", controller.getOne);
+router.post("/", protect, controller.create);
+router.put("/:id", protect, controller.update);
+router.delete("/:id", protect, controller.remove);
+module.exports = router;
